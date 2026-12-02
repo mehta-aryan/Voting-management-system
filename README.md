@@ -1,116 +1,51 @@
-# Voting System
+# Voting Management System
 
-A console-based voting application with administrative controls, persistent data storage, and secure voting functionality.
-
-## Table of Contents
-- [Features](#features)
-- [Installation](#installation)
-- [Usage](#usage)
-  - [Admin Access](#admin-access)
-  - [Voter Access](#voter-access)
-- [File Storage](#file-storage)
-- [Contributing](#contributing)
-- [License](#license)
+A console-based voting application in C++, which I built for my C++ course in my 1st year of college. It manages candidates, records votes and saves data between runs.
 
 ## Features
 
-- **User-friendly Interface**: Simple console-based menu system with colorful outputs
-- **Multiple Access Levels**: 
-  - Admin mode for system management
-  - Voter mode for casting votes
-- **Admin Functionality**:
-  - Add/delete candidates
-  - View real-time voting results 
-  - Reset the entire voting system
-- **Voter Functionality**:
-  - Single vote per voter ID (duplicate prevention)
-  - Clear display of candidate options
-- **Data Persistence**:
-  - Automatic saving of candidates and votes
-  - Automatic loading of previous voting data on startup
-- **Security Features**:
-  - Password-protected admin access
-  - Prevention of duplicate voting
-- **Results Handling**:
-  - Detailed vote counting
-  - Automatic tie detection
-  - Sorted results display
+- **Admin panel:** password-protected menu to add or delete candidates, view results and reset the system
+- **Voting:** each voter ID can vote only once
+- **Results:** candidates ranked by votes, with total count and tie detection
+- **File management:** candidates and voter records are saved to files and reloaded on startup
+- **Console interface:** colored menus, formatted tables and input validation
 
+## Concepts Applied
 
-## Installation
+- **Object-oriented programming:** a `VotingSystem` class that encapsulates the data, with a constructor to load it and a destructor to save it
+- **File handling:** reading and writing records with `ifstream` and `ofstream`
+- **STL:** `vector`, `find`, and `sort` with a lambda
+- **Parsing and error handling:** `stringstream`, `try` and `catch`
+
+## Getting Started
+
+You need a compiler with C++14 or later (GCC, Clang or MSVC).
+
 ```bash
 git clone https://github.com/mehta-aryan/Voting-management-system
-
-```
-```bash
 cd Voting-management-system
-```
-
-### Prerequisites
-- C++ compiler (GCC, Clang, MSVC, etc.)
-- Standard C++ libraries
-
-### Compiling the Code
-
-#### Using G++:
-```bash
-g++ -o main.cpp
-```
-
-#### Using Visual Studio:
-1. Create a new C++ project
-2. Add the main.cpp file to your project
-3. Build the solution
-
-## Usage
-
-### Running the Application
-```bash
+g++ -std=c++17 -o main main.cpp
 ./main
 ```
 
-The application starts with a main menu offering three options:
-1. Admin Login
-2. Voter Login
-3. Exit
+On Windows, run `main.exe`. In Visual Studio, create a C++ console project, add `main.cpp` and build.
 
-### Admin Access
-- Default password: `admin123`
-- Admin Menu Options:
-  1. Add Candidate
-  2. Delete Candidate
-  3. View Results
-  4. Reset Voting System
-  5. Return to main menu
+## Usage
 
-### Voter Access
-- Requires unique Voter ID for each vote
-- Prevents duplicate voting
-- Presents a list of candidates to choose from
+The main menu offers **Admin Login**, **Voter Login** and **Exit**.
 
-## File Storage
+- **Admin:** log in with the password `admin123`.
+- **Voter:** enter a voter ID (without spaces), then choose a candidate by number. The admin must add candidates first.
 
-The system maintains three data files:
-- `candidates.txt`: Stores candidate information and vote counts
-- `voters.txt`: Keeps a record of voter IDs who have already voted
+## Project Structure
 
-Data format in `candidates.txt`:
-```
-CandidateName|Party|VoteCount
-```
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+| File | Purpose |
+|---|---|
+| `main.cpp` | Application source code |
+| `candidates.txt` | Candidate records, as `Name\|Party\|Votes` |
+| `voters.txt` | IDs of voters who have voted |
+| `LICENSE` | MIT License |
 
 ## License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
-
----
+This project is licensed under the [MIT License](LICENSE).
